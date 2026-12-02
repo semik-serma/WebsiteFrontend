@@ -4,8 +4,7 @@ import { Camera, Save, X, User, FileText, Image as ImageIcon, Eye, Hash, Type, A
 import { useState, useEffect } from 'react';
 import { useRef } from "react";
 import { useRouter } from "next/navigation" 
-import axios from 'axios';
-import { api } from '@/lib/api';
+import { api, apiClient as axios } from '@/lib/api';
 import { motion, AnimatePresence } from 'framer-motion';
 import DashboardShell from '@/components/DashboardShell';
 

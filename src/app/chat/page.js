@@ -3,8 +3,7 @@
 import { useState, useEffect, useCallback } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
-import axios from 'axios';
-import { api } from '@/lib/api';
+import { api, apiClient as axios } from '@/lib/api';
 import { motion } from 'framer-motion';
 import { MessageCircle, ChevronRight } from 'lucide-react';
 import DashboardShell, { DashCard, DashboardLoader } from '@/components/DashboardShell';

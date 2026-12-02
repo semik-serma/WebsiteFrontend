@@ -2,8 +2,7 @@
 
 import Link from 'next/link';
 import { useState } from 'react';
-import axios from 'axios';
-import { api } from '@/lib/api';
+import { api, apiClient as axios } from '@/lib/api';
 import { useRouter } from 'next/navigation';
 import { useEffect } from 'react';
 import { motion } from "framer-motion";

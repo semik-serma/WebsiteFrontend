@@ -2,8 +2,7 @@
 
 import { useState, useEffect } from 'react'
 import { useRouter } from 'next/navigation'
-import axios from 'axios'
-import { api } from '@/lib/api'
+import { api, apiClient as axios } from '@/lib/api'
 import Link from 'next/link'
 import { motion } from 'framer-motion'
 import { Calendar, User, BookOpen, ArrowRight, Search } from 'lucide-react'

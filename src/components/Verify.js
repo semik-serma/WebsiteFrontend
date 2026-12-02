@@ -2,8 +2,7 @@
 
 import Link from 'next/link';
 import { useState, useRef, useEffect } from 'react';
-import axios from 'axios';
-import { api } from '@/lib/api';
+import { api, apiClient as axios } from '@/lib/api';
 
 export default function VerifyPage() {
     const [otp, setOtp] = useState(['', '', '', '', '', '']);

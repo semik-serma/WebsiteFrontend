@@ -1,3 +1,10 @@
+import axios from "axios";
+
+const LOCAL_API_URL = "http://localhost:2000";
+const PRODUCTION_API_URL = "https://semik.phidimservice.com.np";
+const LOCAL_HOSTS = new Set(["localhost", "127.0.0.1", "[::1]"]);
+const LOCAL_PROBE_TIMEOUT = 1500;
+
 export const getBaseUrl = () => {
   if (process.env.NEXT_PUBLIC_API_URL) {
     return process.env.NEXT_PUBLIC_API_URL.replace(/\/+$/, "");
@@ -7,9 +14,9 @@ export const getBaseUrl = () => {
     (window.location.hostname === "localhost" ||
       window.location.hostname === "127.0.0.1")
   ) {
-    return "http://localhost:2000";
+    return LOCAL_API_URL;
   }
-  return "https://semik.phidimservice.com.np";
+  return PRODUCTION_API_URL;
 };
 
 const makeApi = (baseurl) => ({
@@ -100,4 +107,24 @@ export const api = new Proxy({}, {
         const currentBase = getBaseUrl();
         return makeApi(currentBase)[prop];
     }
+});
+
+export const apiClient = axios.create();
+let localProbe;
+
+apiClient.interceptors.request.use(async (config) => {
+    const baseUrl = getBaseUrl();
+    if (!config.url?.startsWith(`${baseUrl}/`) || !LOCAL_HOSTS.has(new URL(baseUrl, PRODUCTION_API_URL).hostname)) {
+        return config;
+    }
+
+    // Check local availability before sending requests that could change data.
+    localProbe ??= axios.head(makeApi(baseUrl).visitcount.visitcountget, { timeout: LOCAL_PROBE_TIMEOUT })
+        .then(() => true, () => false)
+        .finally(() => { localProbe = undefined; });
+
+    if (!(await localProbe)) {
+        config.url = PRODUCTION_API_URL + config.url.slice(baseUrl.length);
+    }
+    return config;
 });

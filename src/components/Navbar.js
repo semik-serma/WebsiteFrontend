@@ -4,9 +4,8 @@ import Link from "next/link";
 import Image from "next/image";
 import { usePathname, useRouter } from "next/navigation";
 import { FaGithub, FaYoutube, FaFacebook, FaLinkedin, FaWhatsappSquare } from "react-icons/fa";
-import axios from 'axios'
 import Countvisitor from "./Countvisitor";
-import { api } from "@/lib/api";
+import { api, apiClient as axios } from "@/lib/api";
 import NotificationDropdown from "./NotificationDropdown";
 import Heartbeat from "./Heartbeat";
 import RopePullAd from "./RopePullAd";

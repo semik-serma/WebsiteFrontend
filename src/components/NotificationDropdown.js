@@ -2,8 +2,7 @@
 
 import { useState, useEffect, useRef, useCallback } from 'react';
 import { useRouter } from 'next/navigation';
-import axios from 'axios';
-import { api } from '@/lib/api';
+import { api, apiClient as axios } from '@/lib/api';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Bell, UserPlus, UserCheck, MessageCircle, Check, Loader2 } from 'lucide-react';
 

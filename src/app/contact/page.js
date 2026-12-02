@@ -2,8 +2,7 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
-import axios from "axios";
-import { api } from "@/lib/api";
+import { api, apiClient as axios } from "@/lib/api";
 import { toast } from "sonner";
 import { motion } from "framer-motion";
 

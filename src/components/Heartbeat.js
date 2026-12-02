@@ -1,8 +1,7 @@
 'use client';
 
 import { useEffect } from 'react';
-import axios from 'axios';
-import { api } from '@/lib/api';
+import { api, apiClient as axios } from '@/lib/api';
 
 export default function Heartbeat({ token }) {
     useEffect(() => {

@@ -2,8 +2,7 @@
 
 import { useState, useEffect, Suspense } from 'react';
 import { useParams, useRouter, useSearchParams } from 'next/navigation';
-import axios from 'axios';
-import { api } from '@/lib/api';
+import { api, apiClient as axios } from '@/lib/api';
 import { ArrowLeft, MessageCircle, Calendar, User, ThumbsUp, ThumbsDown, Share2, Send } from 'lucide-react';
 import Link from 'next/link';
 import { toast } from 'sonner';

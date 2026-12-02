@@ -2,8 +2,7 @@
 
 import { useState, useEffect, useCallback } from 'react';
 import { useRouter } from 'next/navigation';
-import axios from 'axios';
-import { api } from '@/lib/api';
+import { api, apiClient as axios } from '@/lib/api';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Search, UserPlus, UserX, Users, Clock, MessageCircle, Loader2, X, Check } from 'lucide-react';
 import DashboardShell, { DashCard, DashboardLoader } from '@/components/DashboardShell';

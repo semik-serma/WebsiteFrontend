@@ -2,8 +2,7 @@
 
 import { useState, useEffect, useRef } from 'react';
 import { useParams, useRouter } from 'next/navigation';
-import axios from 'axios';
-import { api } from '@/lib/api';
+import { api, apiClient as axios } from '@/lib/api';
 import { ArrowLeft, Calendar, User, Clock, Share2, Heart, MessageCircle, BookOpen, Send, ChevronDown, ChevronUp } from 'lucide-react';
 import Link from 'next/link';
 import { FaPen } from "react-icons/fa";

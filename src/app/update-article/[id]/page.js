@@ -1,6 +1,5 @@
 'use client'
-import axios from 'axios';
-import { api } from '@/lib/api';
+import { api, apiClient as axios } from '@/lib/api';
 import { useRouter } from 'next/navigation';
 import React, { useState } from 'react'
 import { useEffect } from 'react';
