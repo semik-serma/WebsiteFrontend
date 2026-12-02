@@ -158,7 +158,6 @@ function AnimatedCounter({ end, suffix = "", duration = 2 }) {
 export default function Home() {
   const [loading, setLoading] = useState(true);
   const [submitting, setSubmitting] = useState(false);
-  const [commentCount, setCommentCount] = useState(0);
   const [comment, setComment] = useState("");
   const [visitorCount, setVisitorCount] = useState(0);
   const [isloggedin, setIsLoggedIn] = useState(false);
@@ -197,8 +196,11 @@ export default function Home() {
     try {
       setLoading(true);
       const response = await axios.get(api.comment.get);
-      setData(response.data || []);
-      setCommentCount(response.data?.length || 0);
+      // The production feed can also contain article comments, which have `content` instead.
+      const comments = Array.isArray(response.data)
+        ? response.data.filter((item) => typeof item?.comment === 'string')
+        : [];
+      setData(comments);
     } catch (error) {
       console.error('Error fetching comments:', error);
       toast.error('Failed to load comments');
