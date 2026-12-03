@@ -4,6 +4,7 @@ const LOCAL_API_URL = "http://localhost:2000";
 const PRODUCTION_API_URL = "https://semik.phidimservice.com.np";
 const LOCAL_HOSTS = new Set(["localhost", "127.0.0.1", "[::1]"]);
 const LOCAL_PROBE_TIMEOUT = 1500;
+export const GOOGLE_AUTH_STATE_KEY = 'googleAuthState';
 
 export const getBaseUrl = () => {
   if (process.env.NEXT_PUBLIC_API_URL) {
@@ -34,6 +35,7 @@ const makeApi = (baseurl) => ({
         verifyuser: `${baseurl}/auth/verifyuser`,
         register: `${baseurl}/auth/register`,
         logout: `${baseurl}/auth/logout`,
+        google: `${baseurl}/auth/google`,
         googleUrl: (redirectUri) => `${baseurl}/auth/google/url?redirect_uri=${encodeURIComponent(redirectUri)}`,
         googleCallback: `${baseurl}/auth/google/callback`
     },

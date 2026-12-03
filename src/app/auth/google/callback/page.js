@@ -1,39 +1,53 @@
 'use client';
 
-import { useEffect, useState, Suspense } from 'react';
+import { useEffect, useRef, useState, Suspense } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
-import { api, apiClient as axios } from '@/lib/api';
+import { api, apiClient as axios, GOOGLE_AUTH_STATE_KEY } from '@/lib/api';
 import { motion } from 'framer-motion';
 import Link from 'next/link';
 
 function GoogleCallbackContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
+  const processing = useRef(false);
   const [status, setStatus] = useState('processing'); // 'processing' | 'success' | 'error'
   const [errorMessage, setErrorMessage] = useState('');
 
   useEffect(() => {
     const processGoogleAuth = async () => {
+      if (processing.current) return;
+      processing.current = true;
+
       const code = searchParams.get('code');
       const error = searchParams.get('error');
 
-      if (error) {
-        setStatus('error');
-        setErrorMessage(
-          error === 'access_denied'
-            ? 'Sign-in request was cancelled or denied.'
-            : `Google sign-in error: ${error}`
-        );
-        return;
-      }
-
-      if (!code) {
-        setStatus('error');
-        setErrorMessage('No authorization code was provided by Google.');
-        return;
-      }
-
       try {
+        if (code || error) {
+          const state = searchParams.get('state');
+          if (!state || state !== sessionStorage.getItem(GOOGLE_AUTH_STATE_KEY)) {
+            setStatus('error');
+            setErrorMessage('This Google sign-in request is invalid or expired. Please sign in again.');
+            return;
+          }
+          sessionStorage.removeItem(GOOGLE_AUTH_STATE_KEY);
+        }
+
+        if (error) {
+          setStatus('error');
+          setErrorMessage(
+            error === 'access_denied'
+              ? 'Sign-in request was cancelled or denied.'
+              : `Google sign-in error: ${error}`
+          );
+          return;
+        }
+
+        if (!code) {
+          setStatus('error');
+          setErrorMessage('No authorization code was provided by Google.');
+          return;
+        }
+
         const redirectUri = `${window.location.origin}/auth/google/callback`;
         const response = await axios.post(api.auth.googleCallback, {
           code,

@@ -2,6 +2,14 @@
 const nextConfig = {
   output: 'standalone',
   reactCompiler: true,
+  async headers() {
+    return [
+      {
+        source: '/:page(login|register)',
+        headers: [{ key: 'Cross-Origin-Opener-Policy', value: 'same-origin-allow-popups' }],
+      },
+    ];
+  },
   images: {
     remotePatterns: [
       { protocol: 'https', hostname: 'flagcdn.com' },

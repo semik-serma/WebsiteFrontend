@@ -504,9 +504,9 @@ export default function Home() {
                 >
                   Hire Me
                 </button>
-                <a 
-                  href="/cv" 
-                  download 
+                <a
+                  href="/Semik_Serma_CV.pdf"
+                  download="Semik_Serma_CV.pdf"
                   className="flex-1 inline-flex items-center justify-center gap-2 bg-gray-100 border border-gray-300 hover:border-blue-300 text-gray-800 px-5 py-3 rounded-lg text-sm font-medium transition-colors duration-200"
                 >
                   <Download className="w-4 h-4" /> CV

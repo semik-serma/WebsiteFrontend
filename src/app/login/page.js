@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import GoogleSignInButton from '@/components/GoogleSignInButton';
 import { useState } from 'react';
 import { api, apiClient as axios } from '@/lib/api';
 import { useRouter } from 'next/navigation';
@@ -10,55 +11,11 @@ import { motion } from "framer-motion";
 export default function LoginPage() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [isGoogleLoading, setIsGoogleLoading] = useState(false);
   const router = useRouter();
 
   useEffect(() => {
     localStorage.removeItem("isLoggedIn");
   }, []);
-
-  const handleGoogleLogin = async () => {
-    try {
-      setIsGoogleLoading(true);
-      const redirectUri = `${window.location.origin}/auth/google/callback`;
-
-      let authUrl = null;
-      try {
-        const response = await axios.get(api.auth.googleUrl(redirectUri));
-        authUrl = response.data?.data?.url;
-      } catch (backendErr) {
-        console.warn("Backend google URL fetch failed, trying client fallback:", backendErr.message);
-      }
-
-      if (!authUrl) {
-        const clientId = process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID || '954561207883-o97l8sktus7rblu4pfnkj7ohn85cfd1a.apps.googleusercontent.com';
-        const params = new URLSearchParams({
-          client_id: clientId,
-          redirect_uri: redirectUri,
-          response_type: 'code',
-          scope: 'openid email profile',
-          access_type: 'offline',
-          prompt: 'select_account',
-        });
-        authUrl = `https://accounts.google.com/o/oauth2/v2/auth?${params.toString()}`;
-      }
-
-      if (authUrl) {
-        window.location.href = authUrl;
-      } else {
-        throw new Error("Could not retrieve Google sign-in URL");
-      }
-    } catch (error) {
-      console.error("Google sign-in error:", error);
-      const msg =
-        error.response?.data?.message ||
-        error.response?.data?.error ||
-        error.message ||
-        "Failed to start Google sign-in";
-      alert(msg);
-      setIsGoogleLoading(false);
-    }
-  };
 
   const handleSubmit = async (e) => {
   e.preventDefault();
@@ -339,51 +296,15 @@ export default function LoginPage() {
                   Sign In
                 </motion.button>
 
-                {/* Divider */}
-                <div className="relative flex items-center justify-center my-3">
-                  <div className="border-t border-white/10 w-full"></div>
-                  <span className="bg-black/60 px-3 text-xs text-gray-400 uppercase tracking-wider rounded-full py-1 border border-white/5">
-                    or
-                  </span>
-                  <div className="border-t border-white/10 w-full"></div>
-                </div>
+                <div className="space-y-4">
+                  <div className="flex items-center gap-4">
+                    <div className="flex-1 border-t border-white/10"></div>
+                    <span className="text-xs uppercase tracking-wider text-gray-400">or</span>
+                    <div className="flex-1 border-t border-white/10"></div>
+                  </div>
 
-                {/* Google Sign-in Button */}
-                <motion.button
-                  type="button"
-                  onClick={handleGoogleLogin}
-                  disabled={isGoogleLoading}
-                  whileHover={{ scale: 1.02 }}
-                  whileTap={{ scale: 0.98 }}
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.95 }}
-                  className="w-full py-3 px-4 bg-white/10 hover:bg-white/15 border border-white/20 text-white font-medium rounded-xl flex items-center justify-center gap-3 transition-all duration-300 shadow-md backdrop-blur-sm cursor-pointer disabled:opacity-50"
-                >
-                  {isGoogleLoading ? (
-                    <span className="inline-block w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin" />
-                  ) : (
-                    <svg className="w-5 h-5" viewBox="0 0 24 24">
-                      <path
-                        fill="#4285F4"
-                        d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.66-5.17 3.66-9.17z"
-                      />
-                      <path
-                        fill="#34A853"
-                        d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.1-6.72-4.93H1.26v3.15C3.26 21.36 7.36 24 12 24z"
-                      />
-                      <path
-                        fill="#FBBC05"
-                        d="M5.28 14.27c-.25-.72-.38-1.49-.38-2.27s.13-1.55.38-2.27V6.58H1.26C.46 8.16 0 9.97 0 12s.46 3.84 1.26 5.42l4.02-3.15z"
-                      />
-                      <path
-                        fill="#EA4335"
-                        d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.36 0 3.26 2.64 1.26 6.58l4.02 3.15c.95-2.83 3.6-4.98 6.72-4.98z"
-                      />
-                    </svg>
-                  )}
-                  <span>{isGoogleLoading ? 'Connecting to Google...' : 'Continue with Google'}</span>
-                </motion.button>
+                  <GoogleSignInButton />
+                </div>
 
                 <motion.div
                   initial={{ opacity: 0 }}
