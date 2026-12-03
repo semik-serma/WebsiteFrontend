@@ -174,7 +174,6 @@ export default function Contact() {
                 <h2 className="text-xl font-semibold text-gray-900 mb-6">Contact Info</h2>
                 <div className="space-y-6">
                   {[
-                    { icon: "M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z", title: "Email", value: "semikserma@gmail.com", sub: "We respond within 24 hours" },
                     { icon: "M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z", title: "Business Hours", value: "Monday - Friday: 9AM - 6PM", sub: "Saturday - Sunday: Closed" },
                     { icon: "M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0zM15 11a3 3 0 11-6 0 3 3 0 016 0z", title: "Location", value: "Phidim, Nepal", sub: "" },
                   ].map((item, i) => (

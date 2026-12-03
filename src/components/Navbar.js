@@ -3,7 +3,7 @@ import { useState, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname, useRouter } from "next/navigation";
-import { FaGithub, FaYoutube, FaFacebook, FaLinkedin, FaWhatsappSquare } from "react-icons/fa";
+import { FaYoutube, FaFacebook, FaLinkedin, FaWhatsappSquare } from "react-icons/fa";
 import Countvisitor from "./Countvisitor";
 import { api, apiClient as axios } from "@/lib/api";
 import NotificationDropdown from "./NotificationDropdown";
@@ -213,11 +213,6 @@ export default function Navbar() {
 
         <div className="hidden md:flex items-center gap-4">
           <div className="flex items-center gap-1.5 text-gray-800">
-            <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-            </svg>
-            <span className="text-xs font-medium">semikserma@gmail.com</span>
-            <Link href='https://github.com/semik-serma/frontent'><FaGithub /></Link>
             <Link href='https://www.facebook.com/dhanraj.serma.14'><FaFacebook /></Link>
             <Link href='https://www.youtube.com/@digitalmediacenterphidim6022'><FaYoutube /></Link>
             <Link href='https://www.linkedin.com/in/semik-serma-8263a3391/'><FaLinkedin /></Link>

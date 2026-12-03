@@ -2,7 +2,7 @@
 import { useState, useEffect, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { MessageCircle, Send, User, Share2, Eye, ThumbsUp, ThumbsDown, Code2, Smartphone, ChevronRight, Mail, MapPin, Download, ExternalLink, Github, Layers, Monitor, Lightbulb, Search } from "lucide-react";
+import { MessageCircle, Send, User, Share2, Eye, ThumbsUp, ThumbsDown, Code2, Smartphone, ChevronRight, MapPin, Download, ExternalLink, Layers, Monitor, Lightbulb, Search } from "lucide-react";
 import { api, apiClient as axios } from "@/lib/api";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
@@ -85,8 +85,7 @@ const projects = [
     image: "/projects/saas.png",
     desc: "Fullstack SaaS application with real-time data visualizers, subscription workflows, and automated reporting.",
     tags: ["Next.js", "Django", "Tailwind CSS", "Chart.js"],
-    liveUrl: "#",
-    githubUrl: "#"
+    liveUrl: "#"
   },
   {
     id: 2,
@@ -95,8 +94,7 @@ const projects = [
     image: "/projects/ecommerce.png",
     desc: "Feature-rich e-commerce store with dynamic cart state, secure payment integration, and custom admin portal.",
     tags: ["React", "Node.js", "MongoDB", "Tailwind"],
-    liveUrl: "#",
-    githubUrl: "#"
+    liveUrl: "#"
   },
   {
     id: 3,
@@ -105,8 +103,7 @@ const projects = [
     image: "/projects/mobile.png",
     desc: "Interactive mobile user interface showcase featuring glassmorphic screens, smooth gestures, and micro-interactions.",
     tags: ["UI/UX", "Figma", "React Native", "Framer Motion"],
-    liveUrl: "#",
-    githubUrl: "#"
+    liveUrl: "#"
   },
   {
     id: 4,
@@ -115,8 +112,7 @@ const projects = [
     image: "/projects/agency.png",
     desc: "Ultra-modern portfolio website built with Next.js, 3D card glows, interactive filters, and custom animations.",
     tags: ["Next.js", "Framer Motion", "Tailwind", "CSS3"],
-    liveUrl: "#",
-    githubUrl: "#"
+    liveUrl: "#"
   }
 ];
 
@@ -637,14 +633,6 @@ export default function Home() {
                         >
                           <ExternalLink className="w-4 h-4" /> Live Demo
                         </a>
-                        <a
-                          href={project.githubUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-2 bg-gray-100 border border-gray-300 hover:border-blue-300 text-gray-800 px-4 py-2 rounded-lg font-medium text-sm transition-colors"
-                        >
-                          <Github className="w-4 h-4" /> Code
-                        </a>
                       </div>
                     </div>
 
@@ -999,13 +987,8 @@ export default function Home() {
               <p className="text-gray-600 mb-6 leading-relaxed">
                 Whether you&apos;re looking for a simple website or a complex web application, I&apos;m here to help you achieve your goals.
               </p>
-              <div className="flex flex-wrap gap-4 mb-8">
-                <div className="flex items-center gap-2 text-sm text-gray-600">
-                  <MapPin className="w-4 h-4 text-blue-600" /> Nepal
-                </div>
-                <div className="flex items-center gap-2 text-sm text-gray-600">
-                  <Mail className="w-4 h-4 text-blue-600" /> semikserma@gmail.com
-                </div>
+              <div className="mb-8 flex items-center gap-2 text-sm text-gray-600">
+                <MapPin className="w-4 h-4 text-blue-600" /> Nepal
               </div>
               <Link href="/about" className="inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-lg font-medium transition-colors duration-200">
                 Learn More <ChevronRight className="w-4 h-4" />
